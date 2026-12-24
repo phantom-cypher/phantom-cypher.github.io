@@ -8,6 +8,8 @@ export const siteConfig = {
   siteUrl: "https://phantom-cypher.github.io",
   brandName: "DEV CYPHER",
   ownerName: "Bright Bentum Eshun",
+  // Set to "/profile.jpg" once you place your photo in public/profile.jpg
+  profileImage: null,
   tagline: "Exploring Technology. Building Digital Solutions.",
   headline: "Exploring Technology. Building Digital Solutions.",
   description: "Official portfolio of Bright Bentum Eshun (DEV CYPHER). ICT student at the University of Cape Coast, Ghana, focusing on Cybersecurity, Artificial Intelligence, Web Development, and Digital Solutions.",

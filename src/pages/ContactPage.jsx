@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Send, Github, Linkedin, AlertCircle, CheckCircle2, ShieldCheck, Terminal } from 'lucide-react';
+import { Mail, MapPin, Send, Github, Linkedin, AlertCircle, CheckCircle2, ShieldCheck, Terminal, Copy, Check } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
 import Badge from '../components/common/Badge';
 import { siteConfig } from '../config/siteConfig';
@@ -12,6 +12,30 @@ export default function ContactPage() {
     message: ''
   });
   const [submittedStatus, setSubmittedStatus] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    const email = siteConfig.socials.email;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const helper = document.createElement('textarea');
+        helper.value = email;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'absolute';
+        helper.style.left = '-9999px';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        document.body.removeChild(helper);
+      }
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
 
   const handleChange = (e) => {
     setFormData(prev => ({
@@ -83,13 +107,33 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3 p-3 rounded-xl bg-[#080d1a] border border-[#162340]">
-                    <Mail className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-slate-400 block text-[11px] uppercase">Direct Email Endpoint:</span>
-                      <span className="text-cyan-300 break-all">{siteConfig.socials.email}</span>
-                      <span className="text-[10px] text-slate-500 block mt-0.5">Primary contact inbox</span>
+                  <div className="flex items-start justify-between gap-3 p-3 rounded-xl bg-[#080d1a] border border-[#162340]">
+                    <div className="flex items-start gap-3 min-w-0">
+                      <Mail className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+                      <div className="min-w-0">
+                        <span className="text-slate-400 block text-[11px] uppercase">Direct Email Endpoint:</span>
+                        <span className="text-cyan-300 break-all">{siteConfig.socials.email}</span>
+                        <span className="text-[10px] text-slate-500 block mt-0.5">Primary contact inbox</span>
+                      </div>
                     </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0c1326] border border-[#162340] hover:border-cyan-400/50 text-slate-300 hover:text-cyan-300 text-[11px] font-mono transition-all"
+                      title="Copy email address to clipboard"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <span className="text-emerald-400">Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-cyan-400" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
 

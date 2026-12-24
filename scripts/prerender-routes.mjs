@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { siteConfig } from '../src/config/siteConfig.js';
 import { blogArticles } from '../src/data/blogData.js';
+import { projectsData } from '../src/data/projectsData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '../dist');
@@ -79,9 +80,17 @@ const blogRoutes = blogArticles.map((article) => ({
   ogType: 'article'
 }));
 
+const projectRoutes = projectsData.map((project) => ({
+  path: `/projects/${project.id}`,
+  title: `${project.title} — ${project.subtitle}`,
+  description: project.shortDescription,
+  ogType: 'article'
+}));
+
+const allRoutes = [...staticRoutes, ...projectRoutes, ...blogRoutes];
 const templateHtml = fs.readFileSync(templatePath, 'utf8');
 
-for (const route of [...staticRoutes, ...blogRoutes]) {
+for (const route of allRoutes) {
   const relativeFile = `${route.path.replace(/^\//, '')}.html`;
   const targetPath = path.join(distDir, relativeFile);
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
@@ -89,4 +98,4 @@ for (const route of [...staticRoutes, ...blogRoutes]) {
 }
 
 fs.copyFileSync(templatePath, path.join(distDir, '404.html'));
-console.log(`Prerendered ${staticRoutes.length + blogRoutes.length} route HTML files + 404.html in dist/`);
+console.log(`Prerendered ${allRoutes.length} route HTML files + 404.html in dist/`);

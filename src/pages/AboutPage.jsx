@@ -186,57 +186,86 @@ export default function AboutPage() {
 
             </div>
 
-            {/* Right 4 Cols: Identity Factsheet */}
+            {/* Right 4 Cols: Agent Dossier Card */}
             <div className="lg:col-span-4 space-y-6">
               
-              <div className="bg-[#0c1326] rounded-2xl border border-[#162340] p-6 space-y-6 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-                <div className="text-center pb-6 border-b border-[#162340]">
-                  <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-teal-500/20 border-2 border-cyan-400/40 mx-auto flex items-center justify-center text-cyan-300 font-display font-extrabold text-3xl shadow-[0_0_20px_rgba(0,242,254,0.2)] mb-4">
-                    BE
-                  </div>
-                  <h3 className="text-xl font-display font-bold text-white">
-                    Bright Bentum Eshun
-                  </h3>
-                  <p className="text-xs font-mono text-cyan-400">
-                    DEV CYPHER
-                  </p>
-                  <p className="text-xs text-slate-400 flex items-center justify-center gap-1.5 mt-2">
-                    <MapPin className="w-3.5 h-3.5 text-teal-400" />
-                    <span>Cape Coast, Central Region, Ghana</span>
-                  </p>
+              <div className="bg-[#0c1326] rounded-2xl border border-[#162340] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                {/* Dossier Header Strip */}
+                <div className="bg-[#05070f] px-5 py-3 border-b border-[#162340] flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-cyan-400 font-semibold tracking-wider">AGENT // DOSSIER</span>
+                  <span className="text-emerald-400 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    ACTIVE
+                  </span>
                 </div>
 
-                <div className="space-y-3 font-mono text-xs">
-                  <div className="flex justify-between pb-2 border-b border-[#162340]">
-                    <span className="text-slate-400">Current Status:</span>
-                    <span className="text-slate-200 font-semibold">Undergraduate</span>
+                <div className="p-6 space-y-6">
+                  <div className="text-center pb-6 border-b border-[#162340]">
+                    {siteConfig.profileImage ? (
+                      <img
+                        src={siteConfig.profileImage}
+                        alt={siteConfig.ownerName}
+                        className="w-24 h-24 rounded-2xl object-cover border-2 border-cyan-400/50 mx-auto shadow-[0_0_20px_rgba(0,242,254,0.2)] mb-4"
+                      />
+                    ) : (
+                      <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-teal-500/20 border-2 border-cyan-400/40 mx-auto flex items-center justify-center text-cyan-300 font-display font-extrabold text-3xl shadow-[0_0_20px_rgba(0,242,254,0.2)] mb-4">
+                        BE
+                      </div>
+                    )}
+                    <h3 className="text-xl font-display font-bold text-white">
+                      Bright Bentum Eshun
+                    </h3>
+                    <p className="text-xs font-mono text-cyan-400">
+                      DEV CYPHER • @phantom-cypher
+                    </p>
+                    <p className="text-xs text-slate-400 flex items-center justify-center gap-1.5 mt-2">
+                      <MapPin className="w-3.5 h-3.5 text-teal-400" />
+                      <span>Cape Coast, Central Region, Ghana</span>
+                    </p>
                   </div>
-                  <div className="flex justify-between pb-2 border-b border-[#162340]">
-                    <span className="text-slate-400">Degree:</span>
-                    <span className="text-slate-200">B.Ed ICT</span>
-                  </div>
-                  <div className="flex justify-between pb-2 border-b border-[#162340]">
-                    <span className="text-slate-400">University:</span>
-                    <span className="text-slate-200">Univ. of Cape Coast</span>
-                  </div>
-                  <div className="flex justify-between pb-2 border-b border-[#162340]">
-                    <span className="text-slate-400">Primary Language:</span>
-                    <span className="text-slate-200">JavaScript, Python</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Integrity:</span>
-                    <span className="text-emerald-400 font-bold">100% Genuine</span>
-                  </div>
-                </div>
 
-                <div className="pt-2">
-                  <Link
-                    to="/contact"
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 text-slate-950 font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity"
-                  >
-                    <span>Connect with Bright</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <div className="space-y-3 font-mono text-xs">
+                    <div className="flex justify-between pb-2 border-b border-[#162340]">
+                      <span className="text-slate-400">Clearance / Role:</span>
+                      <span className="text-slate-200 font-semibold">Undergraduate</span>
+                    </div>
+                    <div className="flex justify-between pb-2 border-b border-[#162340]">
+                      <span className="text-slate-400">Degree Track:</span>
+                      <span className="text-slate-200">B.Ed ICT</span>
+                    </div>
+                    <div className="flex justify-between pb-2 border-b border-[#162340]">
+                      <span className="text-slate-400">Base Node:</span>
+                      <span className="text-slate-200">Univ. of Cape Coast</span>
+                    </div>
+                    <div className="flex justify-between pb-2 border-b border-[#162340]">
+                      <span className="text-slate-400">Primary Stack:</span>
+                      <span className="text-slate-200">TS, JS, Python</span>
+                    </div>
+                    <div className="flex justify-between pb-2 border-b border-[#162340]">
+                      <span className="text-slate-400">Public Repos:</span>
+                      <span className="text-cyan-300 font-semibold">6 Open Source</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Integrity:</span>
+                      <span className="text-emerald-400 font-bold">100% Genuine</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5 pt-2">
+                    <Link
+                      to="/contact"
+                      className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 text-slate-950 font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity"
+                    >
+                      <span>Connect with Bright</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <Link
+                      to="/projects"
+                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#080d1a] border border-[#162340] hover:border-cyan-400/40 text-slate-300 hover:text-cyan-300 font-mono text-xs transition-colors"
+                    >
+                      <span>Inspect Case Studies</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
 

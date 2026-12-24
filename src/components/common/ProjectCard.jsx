@@ -1,5 +1,6 @@
 import React from 'react';
-import { Github, ExternalLink, Code2, Sparkles, Layers, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Github, ExternalLink, Sparkles, Layers, ArrowRight } from 'lucide-react';
 import Badge from './Badge';
 
 export default function ProjectCard({ project, onSelect = null }) {
@@ -40,7 +41,9 @@ export default function ProjectCard({ project, onSelect = null }) {
 
         {/* Title & Subtitle */}
         <h3 className="text-xl font-display font-bold text-white group-hover:text-cyan-300 transition-colors mb-1">
-          {project.title}
+          <Link to={`/projects/${project.id}`} className="hover:underline underline-offset-4">
+            {project.title}
+          </Link>
         </h3>
         <p className="text-xs font-mono text-cyan-400/90 mb-3">
           {project.subtitle}
@@ -96,45 +99,46 @@ export default function ProjectCard({ project, onSelect = null }) {
       </div>
 
       {/* Card Footer: Action Links */}
-      <div className="px-6 py-4 bg-[#080d1a]/80 border-t border-[#162340] flex items-center justify-between">
-        {project.githubUrl ? (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 hover:text-cyan-400 transition-colors"
-            title="Inspect project repository"
-          >
-            <Github className="w-4 h-4" />
-            <span>GitHub Repository</span>
-          </a>
-        ) : (
-          <span className="text-xs font-mono text-slate-500 italic">
-            Repo staging soon
-          </span>
-        )}
+      <div className="px-6 py-4 bg-[#080d1a]/80 border-t border-[#162340] flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-4">
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 hover:text-cyan-400 transition-colors"
+              title="Inspect project repository"
+            >
+              <Github className="w-4 h-4" />
+              <span>GitHub</span>
+            </a>
+          ) : (
+            <span className="text-xs font-mono text-slate-500 italic">
+              Repo staging soon
+            </span>
+          )}
 
-        {project.demoUrl ? (
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
-            title="Open live deployment"
-          >
-            <span>Live Demo</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        ) : isUpcoming ? (
-          <span className="text-xs font-mono text-slate-500">
-            Roadmap Item
-          </span>
-        ) : (
-          <span className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Open Source</span>
-          </span>
-        )}
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
+              title="Open live deployment"
+            >
+              <span>Live</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+        </div>
+
+        <Link
+          to={`/projects/${project.id}`}
+          className="inline-flex items-center gap-1 text-xs font-mono text-teal-400 hover:text-cyan-300 transition-colors group/link"
+        >
+          <span>Case Study</span>
+          <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform" />
+        </Link>
       </div>
     </article>
   );
